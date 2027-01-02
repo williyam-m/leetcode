@@ -1,23 +1,20 @@
 class Solution {
     public int secondHighest(String s) {
-        int firstHighestNum = -1;
-        int secoundHighestNum = -1;
+        int first = -1;
+        int secound = -1;
         for (char c : s.toCharArray()) {
             if (!Character.isDigit(c)) {
                 continue;
             }
-            int num = c - '0';
-            if (firstHighestNum == num) {
-                continue;
+            int digit = c - '0';
+            if (digit > first) {
+                secound = first;
+                first = digit;
             }
-            if (firstHighestNum < num) {
-                secoundHighestNum = firstHighestNum;
-                firstHighestNum = num;
-            }
-            else if (secoundHighestNum < num) {
-                secoundHighestNum = num;
+            else if (digit < first && digit > secound) {
+                secound = digit;
             }
         }
-        return secoundHighestNum;
+        return secound;
     }
 }
